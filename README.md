@@ -77,9 +77,9 @@ git push origin main
 
 ## 👨‍💻 Author
 
-**Your Name**
+**Sridhar Sahu**
 
-GitHub: [YOUR_USERNAME](https://github.com/YOUR_USERNAME)
+GitHub: [YOUR_USERNAME](https://github.com/Sridhar-Sahu-code)
 
 ---
 
