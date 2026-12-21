@@ -79,7 +79,7 @@ git push origin main
 
 **Sridhar Sahu**
 
-GitHub: [YOUR_USERNAME](https://github.com/Sridhar-Sahu-code)
+GitHub: [Sridhar-Sahu-code](https://github.com/Sridhar-Sahu-code)
 
 ---
 
