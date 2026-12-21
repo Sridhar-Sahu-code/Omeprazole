@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRL / Science Studio — Omeprazole: Beyond the Burn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-sans antialiased">
+
+  <!-- 1. TOP NAVBAR (MATCHING SCREENSHOT) -->
+  <header class="sticky top-0 z-40 border-b" style="background: var(--nav-bg); border-color: var(--border); backdrop-filter: blur(14px);">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="font-mono text-xs sm:text-sm font-bold tracking-[0.14em] uppercase flex items-center gap-1.5">
+        <span style="color: var(--ink);">DRL</span>
+        <span style="color: var(--muted);">/</span>
+        <span style="color: var(--accent);">SCIENCE STUDIO</span>
+      </a>
+
+      <div class="flex items-center gap-3 sm:gap-6">
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium" style="color: var(--muted);">
+          <a href="#top" class="hover:text-[var(--accent)] transition">Molecule</a>
+          <a href="#treats" class="hover:text-[var(--accent)] transition">The problem</a>
+          <a href="#journey" class="hover:text-[var(--accent)] transition">How it works</a>
+          <a href="#compare" class="hover:text-[var(--accent)] transition">Discovery</a>
+        </nav>
+
+        <!-- Light / Dark Mode Toggle -->
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode"
+          class="w-9 h-9 rounded-full flex items-center justify-center border transition hover:border-[var(--accent)]"
+          style="border-color: var(--border); background: var(--surface); color: var(--accent);">
+          <!-- Sun icon (shown in Dark Mode) -->
+          <svg id="icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+          <!-- Moon icon (shown in Light Mode) -->
+          <svg id="icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+        </button>
+
+        <button onclick="openModal()" class="text-xs font-mono font-semibold px-3.5 py-2 rounded-lg btn-outline hidden sm:inline-flex">
+          Process Note
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 2. FULL-HEIGHT HERO SECTION (MATCHING SCREENSHOT LAYOUT) -->
+    <section class="relative min-h-[calc(100vh-4rem)] flex flex-col justify-center max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-12">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-5 space-y-6 z-10">
+          <div class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em]" style="color: var(--accent);">
+            <span class="w-8 h-[1px] inline-block" style="background: var(--accent);"></span>
+            <span>A Molecule, A Mechanism, A Little Relief</span>
+          </div>
+
+          <h1 class="font-display font-bold uppercase text-5xl sm:text-6xl lg:text-[4.6rem] leading-[0.94] tracking-[-0.03em]">
+            <span class="block" style="color: var(--ink);">BEYOND</span>
+            <span class="block">
+              <span style="color: var(--ink);">THE </span><span style="color: var(--accent);">BURN.</span>
+            </span>
+          </h1>
+
+          <p class="text-sm sm:text-base leading-relaxed max-w-md" style="color: var(--muted);">
+            What if you could turn down the stomach’s acid production at its source? Meet <strong style="color: var(--ink);">omeprazole</strong> — the molecule that targets the tiny molecular pumps behind gastric acid secretion.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#journey" class="btn-primary px-6 py-3.5 rounded-md font-display font-semibold text-sm inline-flex items-center gap-2">
+              Explore the mechanism <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#capsule-demo" class="btn-outline px-6 py-3.5 rounded-md font-display font-semibold text-sm">
+              Meet the molecule
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Three.js Wireframe Molecular Sphere -->
+        <div class="lg:col-span-7 relative">
+          <div class="relative w-full h-[380px] sm:h-[480px] lg:h-[520px] cursor-grab active:cursor-grabbing" id="three-hero-container">
+            <!-- Top-left HUD Badge matching screenshot -->
+            <div class="hud-badge absolute top-10 sm:top-16 left-2 sm:left-8 z-10 rounded-lg px-4 py-2.5 pointer-events-none">
+              <div class="font-mono text-xs font-bold tracking-wider uppercase" style="color: var(--accent);">OMEPRAZOLE</div>
+              <div class="text-[11px] mt-0.5" style="color: var(--muted);">Proton pump inhibitor</div>
+            </div>
+
+            <!-- Bottom-right HUD Badge matching screenshot -->
+            <div class="hud-badge absolute bottom-10 sm:bottom-14 right-2 sm:right-6 z-10 rounded-lg px-4 py-2.5 pointer-events-none">
+              <div class="font-mono text-xs font-bold tracking-wider" style="color: var(--accent);">H<sup>+</sup> / K<sup>+</sup>-ATPase</div>
+              <div class="text-[11px] mt-0.5" style="color: var(--muted);">The acid-making pump</div>
+            </div>
+
+            <!-- Subtle Auto-Rotate Toggle -->
+            <button onclick="toggleHeroRotate()" id="hero-rot-btn"
+              class="hud-badge absolute top-3 right-3 z-10 rounded-full px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider hover:border-[var(--accent)] transition"
+              style="color: var(--muted);">
+              Auto-Rotate: ON
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Scroll Indicator -->
+      <div class="mt-8 lg:mt-4 flex justify-center">
+        <a href="#facts" class="scroll-cue font-mono text-[11px] uppercase tracking-[0.22em] hover:text-[var(--accent)] transition" style="color: var(--muted);">
+          SCROLL TO EXPLORE ↓
+        </a>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-24 pb-24">
+
+      <!-- 3. QUICK FACTS RIBBON -->
+      <section id="facts">
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x" style="border-color: var(--border);">
+            <div class="p-5 sm:p-6" style="border-color: var(--border);">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] mb-1.5" style="color: var(--accent);">Molecule Type</div>
+              <div class="font-display font-bold text-base sm:text-lg" style="color: var(--ink);">Proton Pump Inhibitor</div>
+              <div class="text-xs mt-1" style="color: var(--muted);">Inactive “prodrug” form</div>
+            </div>
+            <div class="p-5 sm:p-6" style="border-color: var(--border);">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] mb-1.5" style="color: var(--accent);">Molecular Formula</div>
+              <div class="font-display font-bold text-base sm:text-lg font-mono" style="color: var(--ink);">C₁₇H₁₉N₃O₃S</div>
+              <div class="text-xs mt-1" style="color: var(--muted);">Small-molecule drug</div>
+            </div>
+            <div class="p-5 sm:p-6" style="border-color: var(--border);">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] mb-1.5" style="color: var(--accent);">How It’s Taken</div>
+              <div class="font-display font-bold text-base sm:text-lg" style="color: var(--ink);">Delayed-Release Capsule</div>
+              <div class="text-xs mt-1" style="color: var(--muted);">Swallowed whole before meals</div>
+            </div>
+            <div class="p-5 sm:p-6" style="border-color: var(--border);">
+              <div class="font-mono text-[10px] uppercase tracking-[0.14em] mb-1.5" style="color: var(--lime);">Milestone</div>
+              <div class="font-display font-bold text-base sm:text-lg" style="color: var(--ink);">First-in-Class (1988)</div>
+              <div class="text-xs mt-1" style="color: var(--muted);">Global digestive breakthrough</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. INTERACTIVE 3D CAPSULE "DISSOLVE & PROTECT" DEMO -->
+      <section id="capsule-demo">
+        <div class="max-w-2xl mb-8">
+          <div class="font-mono text-xs uppercase tracking-[0.18em] mb-2" style="color: var(--accent);">01 · Interactive 3D Demo</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight" style="color: var(--ink);">Dissolve &amp; Protect: Why the Shield Matters</h2>
+          <p class="mt-3 leading-relaxed text-sm sm:text-base" style="color: var(--muted);">
+            Drag the <strong style="color: var(--ink);">Environment pH slider</strong> from your acidic stomach (pH 1.5) to your gentle small intestine (pH 7.4) to watch the 3D enteric shell split open past pH 6.0 and release glowing omeprazole pellets.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 relative">
+            <div id="three-capsule-container" class="w-full h-[300px] sm:h-[360px] rounded-2xl border overflow-hidden relative" style="border-color: var(--border); background: var(--surface-subtle);">
+              <div class="hud-badge absolute top-4 left-4 z-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-mono text-xs font-semibold">
+                <span id="capsule-ph-dot" class="w-2.5 h-2.5 rounded-full" style="background: var(--coral);"></span>
+                <span id="capsule-ph-readout" style="color: var(--ink);">pH 1.5 · Acidic Stomach</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <div class="flex justify-between font-mono text-[11px] font-semibold mb-2.5">
+                <span style="color: var(--coral);">pH 1.5 (Stomach)</span>
+                <span style="color: var(--lime);">pH 6.0 (Trigger)</span>
+                <span style="color: var(--accent);">pH 7.4 (Intestine)</span>
+              </div>
+              <input type="range" id="ph-slider" class="ph-slider" min="1.5" max="7.4" step="0.1" value="1.5" oninput="updateCapsulePH(this.value)" />
+            </div>
+
+            <div class="rounded-2xl p-5 border space-y-2" style="background: var(--surface-subtle); border-color: var(--border);">
+              <div id="capsule-status-tag" class="font-mono text-[11px] font-bold uppercase tracking-wider" style="color: var(--coral);">Shell Locked · Shielding Pellets</div>
+              <h3 id="capsule-status-title" class="font-display text-xl font-bold" style="color: var(--ink);">Surviving Strong Stomach Acid</h3>
+              <p id="capsule-status-desc" class="text-sm leading-relaxed" style="color: var(--muted);">
+                At low pH, acid ions bounce harmlessly off the capsule’s enteric coating. Inside, dozens of omeprazole pellets stay safe, dry, and intact.
+              </p>
+            </div>
+
+            <div class="flex gap-3">
+              <button onclick="setSliderPreset(1.5)" class="flex-1 py-2.5 px-3 rounded-lg text-xs font-mono font-semibold border transition hover:border-[var(--coral)]" style="background: var(--coral-soft); color: var(--coral); border-color: rgba(229,141,101,0.3);">
+                Stomach (pH 1.5)
+              </button>
+              <button onclick="setSliderPreset(7.4)" class="flex-1 py-2.5 px-3 rounded-lg text-xs font-mono font-semibold border transition hover:border-[var(--accent)]" style="background: var(--accent-soft); color: var(--accent); border-color: rgba(124,231,220,0.3);">
+                Intestine (pH 7.4)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. "THE PROBLEM" — WHAT IT TREATS (3D TILT CARDS) -->
+      <section id="treats">
+        <div class="max-w-2xl mb-8">
+          <div class="font-mono text-xs uppercase tracking-[0.18em] mb-2" style="color: var(--accent);">02 · The Problem</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight" style="color: var(--ink);">When Stomach Acid Oversteps Its Job</h2>
+          <p class="mt-3 leading-relaxed text-sm sm:text-base" style="color: var(--muted);">
+            Your stomach needs strong acid to digest food—problems begin when it splashes upward or wears down the protective lining.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="glass-card tilt-card rounded-2xl p-6 sm:p-7">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: var(--coral-soft); color: var(--coral);">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18c-3 3-4.5 6-4.5 9a4.5 4.5 0 009 0c0-3-1.5-6-4.5-9z"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold" style="color: var(--ink);">GERD &amp; Acid Reflux</h3>
+            <p class="text-sm leading-relaxed mt-2.5" style="color: var(--muted);">
+              Acid splashes upward into the food pipe, causing that burning heartburn feeling. Lowering acid lets the irritated throat lining calm down and heal.
+            </p>
+            <div class="mt-5 pt-4 border-t font-mono text-[11px]" style="border-color: var(--border); color: var(--coral);">
+              Like lowering water in an overflowing sink
+            </div>
+          </article>
+
+          <article class="glass-card tilt-card rounded-2xl p-6 sm:p-7">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: var(--accent-soft); color: var(--accent);">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold" style="color: var(--ink);">Peptic Ulcers</h3>
+            <p class="text-sm leading-relaxed mt-2.5" style="color: var(--muted);">
+              Painful sores in the stomach or upper intestine lining (often from <em>H. pylori</em> or frequent painkillers). Less acid gives tissue quiet time to rebuild.
+            </p>
+            <div class="mt-5 pt-4 border-t font-mono text-[11px]" style="border-color: var(--border); color: var(--accent);">
+              Like covering a scraped knee so it heals
+            </div>
+          </article>
+
+          <article class="glass-card tilt-card rounded-2xl p-6 sm:p-7">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: rgba(100,217,123,0.14); color: var(--lime);">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-bold" style="color: var(--ink);">Zollinger-Ellison Syndrome</h3>
+            <p class="text-sm leading-relaxed mt-2.5" style="color: var(--muted);">
+              A rare condition where the stomach produces extreme amounts of acid from overactive signals. Strong pump blockers keep acid levels safely in check.
+            </p>
+            <div class="mt-5 pt-4 border-t font-mono text-[11px]" style="border-color: var(--border); color: var(--lime);">
+              Like installing a limiter on a stuck valve
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. "HOW IT WORKS" — 4-STEP INTERACTIVE MECHANISM -->
+      <section id="journey">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <div class="font-mono text-xs uppercase tracking-[0.18em] mb-2" style="color: var(--accent);">03 · How It Works</div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight" style="color: var(--ink);">Follow the Capsule: A 4-Step Mission</h2>
+            <p class="mt-2 text-sm sm:text-base" style="color: var(--muted);">Click through each stage—or press <strong>Play Auto-Journey</strong>—to see how omeprazole turns stomach acid into its own on-switch.</p>
+          </div>
+          <button id="play-btn" onclick="toggleAutoPlay()" class="btn-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md font-display font-semibold text-sm shrink-0">
+            <svg id="play-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+            <span id="play-label">Play Auto-Journey</span>
+          </button>
+        </div>
+
+        <!-- Stepper Tabs -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+          <button onclick="setStep(0)" id="step-tab-0" class="glass-card text-left p-4 rounded-xl border-2" style="border-color: var(--accent);">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-wider" style="color: var(--accent);">Step 01</div>
+            <div class="font-display font-bold text-sm sm:text-base mt-0.5" style="color: var(--ink);">Smart Disguise</div>
+          </button>
+          <button onclick="setStep(1)" id="step-tab-1" class="glass-card text-left p-4 rounded-xl opacity-75 hover:opacity-100">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-wider" style="color: var(--muted);">Step 02</div>
+            <div class="font-display font-bold text-sm sm:text-base mt-0.5" style="color: var(--ink);">Secret Passage</div>
+          </button>
+          <button onclick="setStep(2)" id="step-tab-2" class="glass-card text-left p-4 rounded-xl opacity-75 hover:opacity-100">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-wider" style="color: var(--muted);">Step 03</div>
+            <div class="font-display font-bold text-sm sm:text-base mt-0.5" style="color: var(--ink);">Acid Activation</div>
+          </button>
+          <button onclick="setStep(3)" id="step-tab-3" class="glass-card text-left p-4 rounded-xl opacity-75 hover:opacity-100">
+            <div class="font-mono text-[10px] font-bold uppercase tracking-wider" style="color: var(--muted);">Step 04</div>
+            <div class="font-display font-bold text-sm sm:text-base mt-0.5" style="color: var(--ink);">The Lock &amp; Key</div>
+          </button>
+        </div>
+
+        <!-- Stage Card -->
+        <div class="glass-card rounded-3xl p-5 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 relative rounded-2xl p-4 border overflow-hidden tilt-card" style="background: var(--surface-subtle); border-color: var(--border);">
+            <div class="hud-badge absolute top-4 right-4 z-10 flex items-center gap-2 px-3 py-1.5 rounded-full">
+              <span class="w-2.5 h-2.5 rounded-full transition-colors duration-300" id="ph-dot" style="background: var(--coral);"></span>
+              <span class="font-mono text-xs font-bold" id="ph-badge" style="color: var(--ink);">pH 2.0 · Acidic</span>
+            </div>
+
+            <svg viewBox="0 0 460 270" class="w-full h-auto" aria-label="Animated mechanism of action diagram">
+              <!-- Scene 1 -->
+              <g id="scene-0" class="fade-in">
+                <text x="20" y="30" fill="var(--muted)" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">STOMACH INTERIOR</text>
+                <path d="M90,65 C150,45 270,50 320,105 C365,155 340,225 250,232 C160,240 85,205 80,145 C77,108 65,75 90,65 Z" fill="rgba(229,141,101,0.12)" stroke="#E58D65" stroke-width="2.5" />
+                <path d="M84,155 Q140,140 195,155 T334,155 L318,208 Q250,232 160,222 Q95,210 84,155 Z" fill="#E58D65" fill-opacity="0.22" />
+                <circle cx="145" cy="185" r="5" fill="#E58D65" class="bubble-1" />
+                <circle cx="285" cy="195" r="4" fill="#E58D65" class="bubble-2" />
+                <circle cx="220" cy="208" r="6" fill="#E58D65" class="bubble-3" />
+                <g transform="translate(172, 108)" class="float-slow">
+                  <circle cx="42" cy="18" r="38" fill="none" stroke="#7CE7DC" stroke-width="1.5" stroke-dasharray="5 4" class="pulse-ring" />
+                  <rect x="6" y="4" width="72" height="28" rx="14" fill="#0E8A80" stroke="#7CE7DC" stroke-width="2" />
+                  <rect x="42" y="4" width="36" height="28" rx="14" fill="#64D97B" stroke="#7CE7DC" stroke-width="2" />
+                  <text x="42" y="-12" text-anchor="middle" fill="#7CE7DC" font-size="11" font-weight="700" font-family="Inter, sans-serif">Enteric-coated shield</text>
+                </g>
+              </g>
+
+              <!-- Scene 2 -->
+              <g id="scene-1" class="hidden fade-in">
+                <text x="20" y="30" fill="var(--muted)" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">SMALL INTESTINE → BLOODSTREAM</text>
+                <rect x="24" y="65" width="412" height="68" rx="22" fill="rgba(124,231,220,0.12)" stroke="#7CE7DC" stroke-width="2" />
+                <text x="44" y="90" fill="#7CE7DC" font-size="11" font-weight="600" font-family="Inter, sans-serif">Alkaline zone — shield dissolves cleanly</text>
+                <circle cx="110" cy="110" r="14" fill="rgba(100,217,123,0.18)" stroke="#64D97B" stroke-width="2" stroke-dasharray="3 3" />
+                <circle cx="110" cy="110" r="6" fill="#64D97B" />
+                <path d="M160,136 L160,174" stroke="#7CE7DC" stroke-width="2" stroke-dasharray="4 3" />
+                <path d="M235,136 L235,174" stroke="#7CE7DC" stroke-width="2" stroke-dasharray="4 3" />
+                <path d="M310,136 L310,174" stroke="#7CE7DC" stroke-width="2" stroke-dasharray="4 3" />
+                <rect x="24" y="178" width="412" height="58" rx="29" fill="rgba(100,217,123,0.12)" stroke="#64D97B" stroke-width="2" />
+                <text x="48" y="211" fill="#64D97B" font-size="11" font-weight="700" font-family="Inter, sans-serif">Bloodstream carries inactive prodrug</text>
+                <circle cx="290" cy="207" r="7" fill="#7CE7DC" class="float-slow" />
+                <circle cx="332" cy="200" r="6" fill="#7CE7DC" class="float-slow" />
+                <circle cx="372" cy="212" r="7" fill="#7CE7DC" class="float-slow" />
+              </g>
+
+              <!-- Scene 3 -->
+              <g id="scene-2" class="hidden fade-in">
+                <text x="20" y="30" fill="var(--muted)" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">INSIDE AN ACID-MAKING CELL</text>
+                <rect x="64" y="54" width="332" height="184" rx="44" fill="rgba(124,231,220,0.06)" stroke="#7CE7DC" stroke-width="2.5" />
+                <path d="M190,104 C250,82 325,105 320,152 C315,196 245,212 195,186 C155,165 150,118 190,104 Z" fill="rgba(229,141,101,0.15)" stroke="#E58D65" stroke-width="2" stroke-dasharray="6 4" />
+                <text x="240" y="128" text-anchor="middle" fill="#E58D65" font-size="11" font-weight="700" font-family="Inter, sans-serif">Acidic pocket</text>
+                <circle cx="114" cy="146" r="14" fill="#3A5A78" stroke="#7CE7DC" stroke-width="1.5" />
+                <text x="114" y="150" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">OFF</text>
+                <line x1="132" y1="146" x2="188" y2="146" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 3" />
+                <g transform="translate(240, 158)">
+                  <circle r="28" fill="#E58D65" fill-opacity="0.22" class="pulse-ring" />
+                  <circle r="18" fill="#E58D65" />
+                  <text y="4" text-anchor="middle" fill="#061318" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">ON!</text>
+                </g>
+                <text x="240" y="216" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="Inter, sans-serif">Acid reshapes the prodrug into its active form</text>
+              </g>
+
+              <!-- Scene 4 -->
+              <g id="scene-3" class="hidden fade-in">
+                <text x="20" y="30" fill="var(--muted)" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">CELL WALL · H⁺/K⁺ PROTON PUMP</text>
+                <rect x="24" y="118" width="412" height="36" rx="10" fill="rgba(124,231,220,0.12)" stroke="rgba(124,231,220,0.3)" stroke-width="1.5" />
+                <rect x="176" y="88" width="108" height="96" rx="22" fill="#0E8A80" stroke="#7CE7DC" stroke-width="2" />
+                <rect x="208" y="88" width="44" height="96" fill="var(--surface-solid)" />
+                <circle cx="230" cy="136" r="24" fill="#64D97B" stroke="#061318" stroke-width="2.5" />
+                <rect x="220" y="133" width="20" height="15" rx="3" fill="#061318" />
+                <path d="M224,133 v-5 a6,6 0 0 1 12,0 v5" fill="none" stroke="#061318" stroke-width="2.5" />
+                <text x="230" y="68" text-anchor="middle" fill="#64D97B" font-size="12" font-weight="700" font-family="Inter, sans-serif">Pump Locked Shut (~24 hrs)</text>
+                <circle cx="230" cy="212" r="12" fill="rgba(229,141,101,0.2)" stroke="#E58D65" stroke-width="1.5" />
+                <text x="230" y="216" text-anchor="middle" fill="#E58D65" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">H⁺</text>
+                <text x="285" y="216" fill="var(--muted)" font-size="11" font-family="Inter, sans-serif">← Acid blocked inside</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <div class="font-mono text-xs font-bold uppercase tracking-[0.16em]" id="step-kicker" style="color: var(--accent);">Step 01 of 04</div>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold" id="step-title" style="color: var(--ink);">Smart Disguise</h3>
+              <p class="text-sm sm:text-base leading-relaxed" id="step-desc" style="color: var(--muted);">
+                Stomach acid is strong enough to destroy unprotected omeprazole in seconds. That’s why each capsule contains tiny beads wrapped in an <strong>acid-resistant enteric coating</strong>—letting the medicine pass safely through the stomach intact.
+              </p>
+              <div class="rounded-xl p-4 border text-xs leading-relaxed" id="step-note" style="background: var(--surface-subtle); border-color: var(--border); color: var(--ink);">
+                <strong>Why never crush or chew it?</strong> Breaking the coating exposes the molecule to stomach acid too early, stopping it from ever reaching your bloodstream.
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 border-t" style="border-color: var(--border);">
+              <button onclick="prevStep()" id="prev-btn" class="btn-outline px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed">
+                ← Prev
+              </button>
+              <div class="flex gap-1.5" id="step-dots">
+                <span class="w-6 h-1.5 rounded-full transition-all" style="background: var(--accent);"></span>
+                <span class="w-2 h-1.5 rounded-full transition-all" style="background: var(--border);"></span>
+                <span class="w-2 h-1.5 rounded-full transition-all" style="background: var(--border);"></span>
+                <span class="w-2 h-1.5 rounded-full transition-all" style="background: var(--border);"></span>
+              </div>
+              <button onclick="nextStep()" id="next-btn" class="btn-primary px-4 py-2 rounded-lg text-sm font-semibold">
+                Next →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. INTERACTIVE TIMING LAB -->
+      <section id="timing">
+        <div class="max-w-2xl mb-8">
+          <div class="font-mono text-xs uppercase tracking-[0.18em] mb-2" style="color: var(--accent);">04 · Timing Lab</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight" style="color: var(--ink);">Why Take It 30–60 Min Before Breakfast?</h2>
+          <p class="mt-2 text-sm sm:text-base" style="color: var(--muted);">
+            Omeprazole can only lock acid pumps that are <strong>actively switched on</strong>. Test how dosing times change how many of 10 stomach pumps get locked.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-wrap gap-3 mb-8">
+            <button onclick="setTiming('before')" id="time-btn-before" class="px-4 py-2.5 rounded-lg text-sm font-semibold btn-primary">
+              Before breakfast (~90%)
+            </button>
+            <button onclick="setTiming('with')" id="time-btn-with" class="px-4 py-2.5 rounded-lg text-sm font-semibold btn-outline">
+              With breakfast (~45%)
+            </button>
+            <button onclick="setTiming('bed')" id="time-btn-bed" class="px-4 py-2.5 rounded-lg text-sm font-semibold btn-outline">
+              At bedtime (~30%)
+            </button>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-6 space-y-4">
+              <div class="flex items-baseline justify-between">
+                <div class="font-mono text-xs uppercase tracking-wider" style="color: var(--muted);">Active Pumps Locked</div>
+                <div class="font-display text-5xl font-bold transition-all duration-500" id="timing-pct" style="color: var(--accent);">~90%</div>
+              </div>
+              <div class="w-full h-3 rounded-full overflow-hidden border" style="background: var(--surface-subtle); border-color: var(--border);">
+                <div id="timing-bar" class="h-full rounded-full transition-all duration-700 ease-out" style="width: 90%; background: var(--accent);"></div>
+              </div>
+              <div class="grid grid-cols-5 sm:grid-cols-10 gap-2 pt-2" id="pump-grid"></div>
+            </div>
+
+            <div class="md:col-span-6 rounded-2xl p-6 border" style="background: var(--surface-subtle); border-color: var(--border);">
+              <h3 class="font-display text-xl font-bold" id="timing-heading" style="color: var(--ink);">Sweet Spot: Ready Before the Pumps Wake Up</h3>
+              <p class="text-sm leading-relaxed mt-2" id="timing-copy" style="color: var(--muted);">
+                Taking omeprazole 30–60 minutes before eating lets it reach your bloodstream right as breakfast turns on the maximum number of proton pumps. Result: maximum pumps locked in one dose.
+              </p>
+              <div class="font-mono text-xs mt-3" id="timing-status" style="color: var(--accent);">9 of 10 active pumps locked.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. COMPARISON & DISCOVERY STORY -->
+      <section id="compare">
+        <div class="max-w-2xl mb-8">
+          <div class="font-mono text-xs uppercase tracking-[0.18em] mb-2" style="color: var(--accent);">05 · Discovery &amp; Comparison</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight" style="color: var(--ink);">How Omeprazole Compares</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+          <div class="glass-card rounded-2xl p-6">
+            <div class="font-mono text-[10px] uppercase tracking-wider mb-1" style="color: var(--muted);">Antacids</div>
+            <h3 class="font-display text-xl font-bold" style="color: var(--ink);">The Quick Mop</h3>
+            <p class="text-xs mt-0.5" style="color: var(--muted);">e.g., calcium carbonate</p>
+            <p class="text-sm leading-relaxed mt-4" style="color: var(--muted);">Neutralizes acid that is <em>already</em> sitting in the stomach.</p>
+            <div class="mt-4 pt-4 border-t text-xs space-y-1.5" style="border-color: var(--border);">
+              <div class="flex justify-between"><span style="color: var(--muted);">Starts working:</span><span class="font-semibold" style="color: var(--ink);">Minutes</span></div>
+              <div class="flex justify-between"><span style="color: var(--muted);">Lasts for:</span><span class="font-semibold" style="color: var(--ink);">1–3 hours</span></div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6">
+            <div class="font-mono text-[10px] uppercase tracking-wider mb-1" style="color: var(--lime);">H2 Blockers</div>
+            <h3 class="font-display text-xl font-bold" style="color: var(--ink);">The Dimmer Switch</h3>
+            <p class="text-xs mt-0.5" style="color: var(--muted);">e.g., famotidine</p>
+            <p class="text-sm leading-relaxed mt-4" style="color: var(--muted);">Blocks one chemical signal (histamine) that tells cells to make acid.</p>
+            <div class="mt-4 pt-4 border-t text-xs space-y-1.5" style="border-color: var(--border);">
+              <div class="flex justify-between"><span style="color: var(--muted);">Starts working:</span><span class="font-semibold" style="color: var(--ink);">30–60 min</span></div>
+              <div class="flex justify-between"><span style="color: var(--muted);">Lasts for:</span><span class="font-semibold" style="color: var(--ink);">Up to 12 hours</span></div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 border-2 relative" style="border-color: var(--accent);">
+            <span class="absolute top-4 right-4 font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-full" style="background: var(--accent); color: var(--btn-primary-text);">Omeprazole</span>
+            <div class="font-mono text-[10px] uppercase tracking-wider mb-1" style="color: var(--accent);">PPI (Proton Pump Inhibitor)</div>
+            <h3 class="font-display text-xl font-bold" style="color: var(--ink);">The Master Shutoff</h3>
+            <p class="text-xs mt-0.5" style="color: var(--muted);">Direct pump blocker</p>
+            <p class="text-sm leading-relaxed mt-4" style="color: var(--muted);">Shuts off the final acid pump itself—blocking <em>all</em> signals regardless of trigger.</p>
+            <div class="mt-4 pt-4 border-t text-xs space-y-1.5" style="border-color: var(--border);">
+              <div class="flex justify-between"><span style="color: var(--muted);">Full effect:</span><span class="font-semibold" style="color: var(--ink);">1–4 days</span></div>
+              <div class="flex justify-between"><span style="color: var(--muted);">Lasts for:</span><span class="font-semibold" style="color: var(--accent);">24+ hrs / dose</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 sm:p-8 border-l-4" style="border-left-color: var(--accent);">
+          <div class="font-mono text-xs uppercase tracking-[0.16em] mb-2" style="color: var(--accent);">Discovery Story · Sweden, 1970s–80s</div>
+          <h3 class="font-display text-2xl font-bold" style="color: var(--ink);">Turning a Lab Headache Into a Global Breakthrough</h3>
+          <p class="text-sm sm:text-base leading-relaxed mt-3 max-w-4xl" style="color: var(--muted);">
+            Researchers at Hässle (part of Astra, now AstraZeneca) nearly gave up on omeprazole’s chemical family because it broke down almost instantly in acid. Their breakthrough came when they stopped fighting that weakness and <em>used it as a feature</em>: wrapping the capsule in an acid-proof coat to survive the stomach, then letting the acidic pocket inside the stomach cell activate the drug right on target. Launched in 1988, it became the world’s first PPI.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t" style="border-color: var(--border); background: var(--nav-bg);">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm" style="color: var(--muted);">
+      <div><strong class="font-mono tracking-wider" style="color: var(--ink);">DRL / SCIENCE STUDIO</strong> · Omeprazole: Beyond the Burn</div>
+      <button onclick="openModal()" class="font-mono text-xs font-semibold hover:underline" style="color: var(--accent);">
+        Process Note &amp; AI Disclosure →
+      </button>
+    </div>
+  </footer>
+
+  <!-- Process & AI Disclosure Modal -->
+  <div id="process-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4" onclick="if(event.target.id==='process-modal')closeModal()">
+    <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 fade-in" style="background: var(--surface-solid);">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b" style="border-color: var(--border);">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-widest" style="color: var(--accent);">Studio 5b Submission Note</div>
+          <h3 class="font-display text-2xl font-bold mt-1" style="color: var(--ink);">Process Note &amp; AI Disclosure</h3>
+        </div>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full border flex items-center justify-center" style="border-color: var(--border); color: var(--muted);">✕</button>
+      </div>
+      <div class="space-y-4 mt-5 text-sm leading-relaxed" style="color: var(--muted);">
+        <p><strong style="color: var(--ink);">Concept:</strong> Framed as <em>“Beyond the Burn”</em> inside a sleek Science Studio interface, this explainer uses interactive 3D visuals (molecular wireframe sphere + pH-triggered capsule) to make pharmacology intuitive for non-science employees.</p>
+        <p><strong style="color: var(--ink);">Dual-Theme Accessibility:</strong> Includes a persistent Dark Mode (midnight teal + luminous mint-cyan) and Light Mode toggle that updates CSS variables and Three.js lighting/materials dynamically.</p>
+        <p><strong style="color: var(--ink);">AI Disclosure:</strong> AI (Gemini) assisted with plain-language copy refinement, scientific accuracy checks, and generating the Three.js/HTML/Tailwind code. Final direction and curation by <strong style="color: var(--ink);">[Your Name]</strong>.</p>
+        <div class="rounded-xl p-3 border font-mono text-xs" style="background: var(--surface-subtle); border-color: var(--border); color: var(--ink);">
+          Submission reminder: Replace <strong>[Your Name]</strong>, rename file to <code>Name_Omeprazole_Studio5b.html</code>, and submit before <strong>23 December, 2:00 PM</strong>.
+        </div>
+      </div>
+      <div class="mt-6 pt-4 border-t flex justify-end" style="border-color: var(--border);">
+        <button onclick="closeModal()" class="btn-primary px-5 py-2 rounded-lg text-sm font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       JAVASCRIPT: THEME TOGGLE, THREE.JS SCENES & INTERACTIVITY
+       ========================================================================= -->
+  <script src="script.js"></script>
+</body>
+</html>
